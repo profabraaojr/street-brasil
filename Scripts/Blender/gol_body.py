@@ -22,19 +22,36 @@ REAR_AXLE = FRONT_AXLE - WB
 ARCH_R = 0.338
 
 X_NOSE, X_TAIL = 1.83, -1.83
-X_COWL, X_WS_TOP, X_ROOF_END, X_DECK = 0.80, 0.22, -1.20, -1.74
+X_COWL, X_WS_TOP, X_ROOF_END, X_DECK = 0.80, 0.22, -1.15, -1.76
 DOOR_F, DOOR_R = 0.74, -0.48
 QWIN_F, QWIN_R = -0.57, -1.17
 
 
 def interp(x, table):
-    """Interpolacao linear em [(x, valor)] ordenado por x decrescente."""
+    """Curva suave e monotona (Hermite) por [(x, valor)], x decrescente."""
     if x >= table[0][0]:
         return table[0][1]
-    for (x0, v0), (x1, v1) in zip(table, table[1:]):
+    if x <= table[-1][0]:
+        return table[-1][1]
+    d = [(v1 - v0) / (x1 - x0) for (x0, v0), (x1, v1) in zip(table, table[1:])]
+    m = [d[0]] + [0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(d, d[1:])] + [d[-1]]
+    for i, ((x0, v0), (x1, v1)) in enumerate(zip(table, table[1:])):
         if x >= x1:
-            return v0 + (v1 - v0) * (x0 - x) / (x0 - x1)
-    return table[-1][1]
+            h = x1 - x0
+            t = (x - x0) / h
+            return ((2*t**3 - 3*t**2 + 1) * v0 + (t**3 - 2*t**2 + t) * h * m[i]
+                    + (-2*t**3 + 3*t**2) * v1 + (t**3 - t**2) * h * m[i + 1])
+
+
+def lean(x, j):
+    """Desloca para tras a base do vidro lateral: borda traseira inclinada."""
+    if j not in (4, 5):
+        return x
+    if QWIN_R <= x < -0.75:
+        return x - 0.24 * (-0.75 - x) / (-0.75 - QWIN_R)
+    if -1.79 < x < QWIN_R:
+        return x - 0.24 * (x + 1.79) / (QWIN_R + 1.79)
+    return x
 
 
 def half_width(x):
@@ -54,7 +71,7 @@ def top(x):
         return belt(x) + 0.045
     return interp(x, [(X_COWL, belt(X_COWL) + 0.045), (X_WS_TOP, HEIGHT - 0.040),
                       (-0.20, HEIGHT), (-0.90, HEIGHT - 0.008),
-                      (X_ROOF_END, HEIGHT - 0.040), (X_DECK, 0.995), (-1.83, 0.950)])
+                      (X_ROOF_END, HEIGHT - 0.045), (-1.45, 1.165), (X_DECK, 0.990), (-1.83, 0.945)])
 
 
 def bottom(x):
@@ -85,7 +102,7 @@ def section(x):
 def stations():
     xs = {X_NOSE, 1.79, 1.70, 1.55, DOOR_F, X_COWL, 0.66, 0.51, 0.36, X_WS_TOP, 0.0,
           -0.20, DOOR_R, DOOR_R + 0.04, QWIN_F, -0.75, -0.90, QWIN_R, X_ROOF_END,
-          -1.30, -1.45, -1.66, X_DECK, -1.79, X_TAIL}
+          -1.25, -1.30, -1.40, -1.53, -1.66, X_DECK, 1.62, 1.42, 1.0, -0.36, -0.12, 0.12, -1.79, X_TAIL}
     for axle in (FRONT_AXLE, REAR_AXLE):
         for i in range(13):
             xs.add(round(axle + ARCH_R * math.cos(math.pi * i / 12), 4))
@@ -128,7 +145,7 @@ def classify(xm, j, side):
         return "Glass_Windshield", "Glass"
     if xm > X_ROOF_END:
         return "Structure", "Paint"
-    if -1.66 < xm < -1.30:
+    if -1.68 < xm < -1.22:
         return "Glass_Rear", "Glass"
     return "Tailgate", "Paint"
 
@@ -157,10 +174,10 @@ def build_shell():
         for side in (1, -1):
             for j in range(9):
                 panel, mat = classify(xm, j, side)
-                quad = [(xs[i], side * rows[i][j][0], rows[i][j][1]),
-                        (xs[i + 1], side * rows[i + 1][j][0], rows[i + 1][j][1]),
-                        (xs[i + 1], side * rows[i + 1][j + 1][0], rows[i + 1][j + 1][1]),
-                        (xs[i], side * rows[i][j + 1][0], rows[i][j + 1][1])]
+                quad = [(lean(xs[i], j), side * rows[i][j][0], rows[i][j][1]),
+                        (lean(xs[i + 1], j), side * rows[i + 1][j][0], rows[i + 1][j][1]),
+                        (lean(xs[i + 1], j + 1), side * rows[i + 1][j + 1][0], rows[i + 1][j + 1][1]),
+                        (lean(xs[i], j + 1), side * rows[i][j + 1][0], rows[i][j + 1][1])]
                 add(panel, mat, quad if side > 0 else quad[::-1])
 
     # tampas dianteira e traseira, fechadas em faixas horizontais

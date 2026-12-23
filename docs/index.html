@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>STREET BRASIL</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#111;font:14px system-ui,sans-serif;color:#fff;
+    touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{display:block}
+  .box{position:fixed;background:rgba(10,12,16,.72);border-radius:8px;padding:10px 14px}
+  #times{top:10px;left:10px;min-width:150px;font-variant-numeric:tabular-nums}
+  #map{position:fixed;top:10px;right:10px;background:rgba(10,12,16,.6);border-radius:8px}
+  #dash{right:10px;bottom:10px;text-align:right;min-width:150px}
+  #speed{font-size:42px;font-weight:700;line-height:1}
+  #rpm{height:6px;background:#333;margin-top:6px}#rpm i{display:block;height:100%;width:0;background:#f5b400}
+  #msg{position:fixed;top:18%;width:100%;text-align:center;font-size:22px;font-weight:700;text-shadow:0 2px 6px #000;pointer-events:none}
+  #garage{left:50%;bottom:10px;transform:translateX(-50%);width:min(680px,94vw);text-align:center}
+  #garage h1{margin:0 0 4px;font-size:22px}
+  button{font:inherit;color:#fff;background:#2b303b;border:1px solid #555;border-radius:6px;padding:8px 12px;margin:3px;cursor:pointer}
+  button.on{background:#b3141a;border-color:#ff6a6a}button:disabled{opacity:.45;cursor:default}
+  .sw{width:30px;height:30px;padding:0;border-radius:50%}
+  #help{color:#bbb;font-size:12px;margin-top:6px}
+  #touch{display:none}
+  #touch button{position:fixed;width:74px;height:64px;font-size:20px;background:rgba(30,34,44,.7);margin:0}
+  #tl{left:10px;bottom:20px}#tr{left:94px;bottom:20px}#tg{right:10px;bottom:120px}#tb{right:94px;bottom:120px}
+  #th{right:10px;bottom:192px}#tm{left:50%;top:10px;transform:translateX(-50%);height:40px!important;font-size:14px!important}
+  .hide{display:none!important}
+  @media (pointer:coarse){#map{width:104px;height:104px}#touch{display:block}#help{display:none}#dash{right:50%;transform:translateX(50%);bottom:6px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="times" class="box hide">Volta <b id="lap">1</b><br>Tempo <b id="now">0:00.00</b><br>Última <b id="last">--</b><br>Melhor <b id="best">--</b></div>
+<canvas id="map" class="hide" width="160" height="160"></canvas>
+<div id="dash" class="box hide"><div id="speed">0</div>km/h · marcha <b id="gear">1</b><div id="rpm"><i></i></div></div>
+<div id="msg">Carregando...</div>
+<div id="garage" class="box hide">
+  <h1>STREET BRASIL · Garagem</h1>
+  <div>Gol Quadrado</div>
+  <div id="stages"></div>
+  <div id="paints"></div>
+  <div id="stats"></div>
+  <button id="race" class="on">Correr (Enter)</button>
+  <div id="help">Setas ou WASD dirigem · Espaço: freio de mão · C: câmera · R: voltar à pista · G: garagem · M: som</div>
+</div>
+<div id="touch" class="hide">
+  <button id="tl">◀</button><button id="tr">▶</button><button id="tg">▲</button>
+  <button id="tb">▼</button><button id="th">✋</button><button id="tm">Garagem</button>
+</div>
+<script type="module" src="./js/game.js"></script>
+</body>
+</html>

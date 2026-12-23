@@ -11,6 +11,7 @@ import bmesh
 from mathutils import Matrix, Vector
 
 import sb_common as sb
+import stages
 
 EXPORTS = sb.GOL / "Exports"
 LOD_DIR = sb.GOL / "LODs"
@@ -108,7 +109,10 @@ def bounds_local(obj):
 
 
 def is_custom(name):
-    return "Part_" in name or ("Rim_" in name and "Classic" not in name)
+    short = name.removeprefix(sb.PREFIX)
+    if short.startswith("Tire_"):
+        return short != "Tire_185_60R14"
+    return "Part_" in short or (short.startswith("Rim_") and short != "Rim_Snowflake14")
 
 
 def socket_of(name):
@@ -119,7 +123,10 @@ def socket_of(name):
              "SteeringWheel": "SteeringWheel", "GearLever": "GearLever",
              "Part_Spoiler_Sport": "Spoiler", "Part_SideSkirts_Sport": "SideSkirts",
              "Part_BumperFront_Sport": "Bumper_F", "Part_Hood_Scoop": "Hood",
-             "Part_Exhaust_Sport": "Exhaust", "Part_AirIntake_Cowl": "AirIntake"}
+             "Part_Exhaust_Sport": "Exhaust", "Part_AirIntake_Cowl": "AirIntake",
+             "Part_AuxRound": "AuxLamps", "Part_FrontSplitter": "Splitter",
+             "Part_FenderFlares_Wide": "FenderFlares", "Part_Wing_Race": "Spoiler",
+             "Part_RollCage": "RollCage", "Part_Exhaust_Dual": "Exhaust"}
     if short.startswith(("Rim_", "Tire_")):
         return "Wheel_*"
     return table.get(short)
@@ -132,13 +139,11 @@ REQUIRES = {"Part_Spoiler_Sport": "tampa traseira de serie instalada",
             "Part_Exhaust_Sport": "remover escapamento de serie"}
 
 
-# Progressao: todo carro comeca no estagio 0 (original de fabrica).
-STAGES = {0: "original de fabrica", 1: "personalizacao de rua", 2: "preparacao",
-          3: "competicao"}
-UNLOCK = {"Rim_Sport513": 1, "Rim_Multispoke13": 1, "Rim_Retro13": 1,
-          "Part_Exhaust_Sport": 1, "Part_SideSkirts_Sport": 2, "Part_Spoiler_Sport": 2,
-          "Part_BumperFront_Sport": 2, "Rim_Concave13": 2, "Part_AirIntake_Cowl": 2,
-          "Part_Hood_Scoop": 3, "Rim_Competition13": 3}
+UNLOCK = {name: level for level, cfg in sorted(stages.STAGES.items(), reverse=True)
+          for name in cfg["parts"] + cfg["rims"]}
+UNLOCK.update({"Rim_Sport513": 1, "Rim_Multispoke13": 1, "Rim_Retro13": 1, "Rim_Disc15": 1,
+               "Rim_Concave13": 2, "Rim_Competition13": 3, "Part_Exhaust_Sport": 1,
+               "Part_BumperFront_Sport": 2, "Part_AirIntake_Cowl": 2, "Part_Hood_Scoop": 3})
 
 
 def export_skeletal():
@@ -250,7 +255,7 @@ def main():
             "visual_options": {"paint": ["Paint", "PaintMetallic", "PaintPearl", "CarbonFiber"]}
             if "M_SB_Paint" in entry["materials"] else {},
             "requirements": REQUIRES.get(short, ""), "file": entry["file"],
-            "stock": entry["default"], "unlock_stage": UNLOCK.get(short, 0)})
+            "stock": entry["default"], "unlock_stage": UNLOCK.get(short, 0 if entry["default"] else 1)})
         remove([obj] + ucx)
         src.name, src.data.name = name, name
     manifest["traffic_lod3"] = {"file": "LODs/SM_GolQ_Traffic_LOD3.fbx",
@@ -258,7 +263,7 @@ def main():
     export_skeletal()
     (EXPORTS / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     (PARTS / "parts_library.json").write_text(json.dumps(
-        {"stages": STAGES, "parts": library}, indent=2, ensure_ascii=False))
+        {"stages": stages.STAGES, "parts": library}, indent=2, ensure_ascii=False))
     total = [sum(a["triangles_lod0_1_2"][i] for a in manifest["assets"].values()
                  if a["default"]) for i in range(3)]
     print("assets:", len(manifest["assets"]), "tris LOD0/1/2 (serie, sem instancias):", total,

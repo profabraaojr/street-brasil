@@ -9,6 +9,7 @@ from mathutils import Vector
 
 import sb_common as sb
 import wheels
+import stages
 
 OUT = sb.GOL / "Documentation" / "previews"
 # nome: (posicao da camera, alvo, lente, escala ortografica)
@@ -78,12 +79,11 @@ def main():
         if name == "rodas":
             wheel_board(cam)
             continue
-        if name == "pecas":
-            for o in bpy.data.collections["Personalizados"].objects:
-                o.hide_render = False
-            for part in ("Hood", "Bumper_F", "Exhaust_Stock"):
-                bpy.data.objects[sb.PREFIX + part].hide_render = True
-            render(cam, name, (4.6, -3.6, 2.2), (0, 0, 0.60), 68, None)
+        if name.startswith("estagio"):
+            stages.apply(int(name[7]))
+            view = ((-4.6, -3.5, 1.7), (-0.1, 0, 0.62), 66, None) if name.endswith("t") else (
+                (4.7, -3.5, 1.5), (0.05, 0, 0.60), 66, None)
+            render(cam, name, *view)
             continue
         if name == "interior":
             for o in bpy.context.scene.objects:
@@ -97,18 +97,19 @@ def main():
 
 def wheel_board(cam):
     """Os seis estilos lado a lado, montados com o pneu de serie."""
-    tire = bpy.data.objects[sb.PREFIX + "Tire_175_70R13"]
     for o in bpy.context.scene.objects:
         if o.type == "MESH" and o.name != "floor_studio":
             o.hide_render = True
     for i, style in enumerate(wheels.STYLES):
-        x = (i % 3 - 1) * 0.72
-        z = 1.05 if i < 3 else 0.33
-        for src in (tire, bpy.data.objects[f"{sb.PREFIX}Rim_{style}13"]):
+        x = ((i % 6) - 2.5) * -0.66
+        z = 1.02 if i < 6 else 0.34
+        rim_in, width, aspect = wheels.fit(style)
+        tire = bpy.data.objects[f"{sb.PREFIX}Tire_{width}_{aspect}R{rim_in}"]
+        for src in (tire, bpy.data.objects[f"{sb.PREFIX}Rim_{style}{rim_in}"]):
             o = src.copy()
             sb.link(o, "Studio")
             o.location, o.hide_render = (x, 0, z), False
-    render(cam, "rodas", (0.0, 6, 0.69), (0, 0, 0.69), 50, 2.3)
+    render(cam, "rodas", (0.0, 6, 0.68), (0, 0, 0.68), 50, 4.1)
 
 
 def cut():

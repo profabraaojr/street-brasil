@@ -7,8 +7,24 @@ import bpy
 import sb_common as sb
 import gol_body as body
 
+# estilos com medida propria: (aro, largura, perfil); os demais usam 13"
+FIT = {"Snowflake": (14, 185, 60), "Mesh": (17, 195, 40), "SixSpoke": (17, 195, 40),
+       "Disc": (15, 195, 45), "DeepDish": (16, 215, 40)}
+
+
+def fit(style):
+    return FIT.get(style, (13, 175, 70))
+
+
 # estilo: raios, largura no cubo, largura na borda (rad), profundidade do cubo, material
 STYLES = {
+    "Snowflake":   {"n": 18, "w0": 0.50, "w1": 0.46, "dish": -0.006, "mat": "Aluminium"},
+    "Mesh":        {"n": 12, "w0": 0.16, "w1": 0.14, "dish": -0.020, "mat": "Aluminium",
+                    "twist": 0.42},
+    "SixSpoke":    {"n": 6,  "w0": 0.42, "w1": 0.46, "dish": -0.016, "mat": "Aluminium"},
+    "Disc":        {"n": 3,  "w0": 1.00, "w1": 1.00, "dish": -0.006, "mat": "PaintPearl"},
+    "DeepDish":    {"n": 10, "w0": 0.30, "w1": 0.24, "dish": -0.014, "mat": "Steel",
+                    "face": 0.02},
     "Classic":     {"n": 8,  "w0": 0.52, "w1": 0.50, "dish": -0.004, "mat": "Steel"},
     "Sport5":      {"n": 5,  "w0": 0.42, "w1": 0.34, "dish": -0.012, "mat": "Aluminium"},
     "Multispoke":  {"n": 16, "w0": 0.16, "w1": 0.12, "dish": -0.010, "mat": "Aluminium"},
@@ -40,14 +56,16 @@ def tire(name, rim_in=13, width_mm=175, aspect=70, path="Rodas", seg=56):
 def rim(name, style, rim_in=13, width_mm=175, path="Rodas", seg=56):
     st = STYLES[style]
     rim_r, w, _ = sizes(rim_in, width_mm, 0)
-    face = w * 0.36
+    face = w * st.get("face", 0.36)
     barrel = [(-w * 0.42, rim_r + 0.008), (-w * 0.38, rim_r - 0.004), (face, rim_r - 0.004),
               (w * 0.42, rim_r + 0.010), (w * 0.44, rim_r - 0.002), (face, rim_r - 0.022),
               (-w * 0.38, rim_r - 0.022), (-w * 0.44, rim_r - 0.004)]
     parts = [sb.lathe("barrel", barrel, seg, path, st["mat"])]
     hub_r, out_r = 0.062, rim_r - 0.016
     dish = st["dish"]
-    for k in range(st["n"]):
+    twist = st.get("twist", 0)
+    spokes = [(k, s) for k in range(st["n"]) for s in ((1, -1) if twist else (0,))]
+    for k, sense in spokes:
         a = 2 * math.pi * k / st["n"]
         verts, faces = [], []
         steps = 6
@@ -57,7 +75,9 @@ def rim(name, style, rim_in=13, width_mm=175, path="Rodas", seg=56):
             half = (st["w0"] + (st["w1"] - st["w0"]) * t) * math.pi / st["n"]
             y = face + dish * (1 - t) ** 1.5 - 0.008 * t
             for da, dy in ((-half, 0), (half, 0), (half, -0.018), (-half, -0.018)):
-                verts.append((r * math.cos(a + da), y + dy, r * math.sin(a + da)))
+                b = a + da + sense * twist * t
+                verts.append((r * math.cos(b), y + dy - 0.004 * (sense < 0),
+                              r * math.sin(b)))
         for i in range(steps):
             for j in range(4):
                 p, q = i * 4 + j, i * 4 + (j + 1) % 4
@@ -67,7 +87,7 @@ def rim(name, style, rim_in=13, width_mm=175, path="Rodas", seg=56):
     cy = face + dish
     parts.append(sb.lathe("center", [(cy - 0.024, 0.022), (cy - 0.024, 0.066),
                                      (cy, 0.066), (cy, 0.022)], seg, path, st["mat"]))
-    cap = "Chrome" if style == "Classic" else "Plastic"
+    cap = "Chrome" if style in ("Classic", "Disc") else "Plastic"
     parts.append(sb.lathe("cap", [(cy - 0.006, 0.001), (cy - 0.006, 0.034), (cy + 0.008, 0.030),
                                   (cy + 0.014, 0.001)], 32, path, cap))
     for k in range(4):                                  # 4 porcas (furacao 4x100)
@@ -117,10 +137,11 @@ def build_wheels():
     """Monta o conjunto de serie nos 4 cantos e cria o catalogo de estilos."""
     spec = body.TIRE
     size = (spec["rim_in"], spec["width_mm"], spec["aspect"])
+    tag_size = f"{size[1]}_{size[2]}R{size[0]}"
     path = "GolQ/Rodas"
     base = {
-        "Rim": rim(sb.PREFIX + "Rim_Classic13", "Classic", size[0], size[1], path),
-        "Tire": tire(sb.PREFIX + "Tire_175_70R13", *size, path=path),
+        "Rim": rim(sb.PREFIX + "Rim_Snowflake14", "Snowflake", size[0], size[1], path),
+        "Tire": tire(sb.PREFIX + "Tire_" + tag_size, *size, path=path),
         "Hub": hub(sb.PREFIX + "Hub", path),
         "Disc": brake_disc(sb.PREFIX + "BrakeDisc", path),
         "Drum": brake_drum(sb.PREFIX + "BrakeDrum", path),
@@ -145,9 +166,18 @@ def build_wheels():
     for o in base.values():                          # originais = pecas-mestre
         o.hide_set(True)
         o.hide_render = True
+    tires = {tag_size}
     for style in STYLES:
-        if style == "Classic":
+        if style == "Snowflake":
             continue
-        o = rim(f"{sb.PREFIX}Rim_{style}13", style, size[0], size[1], "GolQ/Catalogo_Rodas")
-        o.hide_set(True)
-        o.hide_render = True
+        rim_in, width, aspect = fit(style)
+        extra = [rim(f"{sb.PREFIX}Rim_{style}{rim_in}", style, rim_in, width,
+                     "GolQ/Catalogo_Rodas")]
+        name = f"{width}_{aspect}R{rim_in}"
+        if name not in tires:
+            tires.add(name)
+            extra.append(tire(f"{sb.PREFIX}Tire_{name}", rim_in, width, aspect,
+                              "GolQ/Catalogo_Rodas"))
+        for o in extra:
+            o.hide_set(True)
+            o.hide_render = True

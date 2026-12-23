@@ -1,9 +1,103 @@
 {
   "stages": {
-    "0": "original de fabrica",
-    "1": "personalizacao de rua",
-    "2": "preparacao",
-    "3": "competicao"
+    "0": {
+      "name": "original de fabrica",
+      "ride_height_mm": 0,
+      "track_extra_mm": 0,
+      "wheel": [
+        "Snowflake",
+        "185_60R14",
+        14
+      ],
+      "paint": [
+        0.45,
+        0.012,
+        0.012
+      ],
+      "parts": [],
+      "rims": [],
+      "hide": []
+    },
+    "1": {
+      "name": "rua",
+      "ride_height_mm": -70,
+      "track_extra_mm": 0,
+      "wheel": [
+        "SixSpoke",
+        "195_40R17",
+        17
+      ],
+      "paint": [
+        0.16,
+        0.36,
+        0.34
+      ],
+      "parts": [
+        "Part_AuxRound"
+      ],
+      "rims": [
+        "Rim_SixSpoke17"
+      ],
+      "hide": []
+    },
+    "2": {
+      "name": "preparacao",
+      "ride_height_mm": -85,
+      "track_extra_mm": 0,
+      "wheel": [
+        "Mesh",
+        "195_40R17",
+        17
+      ],
+      "paint": [
+        0.012,
+        0.014,
+        0.025
+      ],
+      "parts": [
+        "Part_AuxRound",
+        "Part_FrontSplitter",
+        "Part_SideSkirts_Sport",
+        "Part_Spoiler_Sport",
+        "Part_Exhaust_Sport"
+      ],
+      "rims": [
+        "Rim_Mesh17"
+      ],
+      "hide": [
+        "Exhaust_Stock"
+      ]
+    },
+    "3": {
+      "name": "competicao",
+      "ride_height_mm": -95,
+      "track_extra_mm": 90,
+      "wheel": [
+        "DeepDish",
+        "215_40R16",
+        16
+      ],
+      "paint": [
+        0.004,
+        0.13,
+        0.055
+      ],
+      "parts": [
+        "Part_AuxRound",
+        "Part_FrontSplitter",
+        "Part_SideSkirts_Sport",
+        "Part_FenderFlares_Wide",
+        "Part_Wing_Race",
+        "Part_RollCage",
+        "Part_Exhaust_Dual"
+      ],
+      "rims": [
+        "Rim_DeepDish16"
+      ],
+      "hide": [
+        "Exhaust_Stock"
+      ]
+    }
   },
   "parts": [
     {
@@ -14,12 +108,12 @@
       ],
       "dimensions_m": [
         0.014,
-        0.15,
-        0.055
+        0.17,
+        0.045
       ],
       "install_point": null,
       "materials": [
-        "M_SB_LensClear"
+        "M_SB_LensAmber"
       ],
       "visual_options": {},
       "requirements": "",
@@ -35,12 +129,12 @@
       ],
       "dimensions_m": [
         0.014,
-        0.15,
-        0.055
+        0.17,
+        0.045
       ],
       "install_point": null,
       "materials": [
-        "M_SB_LensClear"
+        "M_SB_LensAmber"
       ],
       "visual_options": {},
       "requirements": "",
@@ -98,7 +192,7 @@
       ],
       "dimensions_m": [
         0.028,
-        0.215,
+        0.26,
         0.066
       ],
       "install_point": null,
@@ -119,7 +213,7 @@
       ],
       "dimensions_m": [
         0.028,
-        0.215,
+        0.26,
         0.066
       ],
       "install_point": null,
@@ -141,7 +235,7 @@
       "dimensions_m": [
         0.3776,
         1.584,
-        0.19
+        0.225
       ],
       "install_point": "Bumper_F",
       "materials": [
@@ -163,7 +257,7 @@
       "dimensions_m": [
         0.3776,
         1.584,
-        0.19
+        0.225
       ],
       "install_point": "Bumper_R",
       "materials": [
@@ -294,8 +388,8 @@
       ],
       "dimensions_m": [
         1.2186,
-        0.2649,
-        1.0219
+        0.2646,
+        1.0221
       ],
       "install_point": "Door_L",
       "materials": [
@@ -323,8 +417,8 @@
       ],
       "dimensions_m": [
         1.2186,
-        0.2649,
-        1.0219
+        0.2646,
+        1.0221
       ],
       "install_point": "Door_R",
       "materials": [
@@ -373,8 +467,8 @@
       ],
       "dimensions_m": [
         1.0879,
-        0.1083,
-        0.675
+        0.1082,
+        0.6751
       ],
       "install_point": null,
       "materials": [
@@ -401,8 +495,8 @@
       ],
       "dimensions_m": [
         1.0879,
-        0.1083,
-        0.675
+        0.1082,
+        0.6751
       ],
       "install_point": null,
       "materials": [
@@ -452,8 +546,8 @@
       ],
       "dimensions_m": [
         1.2177,
-        0.1577,
-        0.3848
+        0.1573,
+        0.3836
       ],
       "install_point": null,
       "materials": [
@@ -473,8 +567,8 @@
       ],
       "dimensions_m": [
         1.2177,
-        0.1577,
-        0.3848
+        0.1573,
+        0.3836
       ],
       "install_point": null,
       "materials": [
@@ -493,8 +587,8 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.5985,
-        0.1543,
+        0.8373,
+        0.1544,
         0.3478
       ],
       "install_point": null,
@@ -514,8 +608,8 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.5985,
-        0.1543,
+        0.8373,
+        0.1544,
         0.3478
       ],
       "install_point": null,
@@ -535,9 +629,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.3608,
-        1.2585,
-        0.2363
+        0.4671,
+        1.2588,
+        0.2701
       ],
       "install_point": null,
       "materials": [
@@ -556,9 +650,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.5807,
+        0.5797,
         1.2852,
-        0.4055
+        0.4059
       ],
       "install_point": null,
       "materials": [
@@ -577,16 +671,23 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.032,
+        0.033,
         1.38,
-        0.206
+        0.1875
       ],
       "install_point": "Grille",
       "materials": [
         "M_SB_Plastic",
-        "M_SB_Chrome"
+        "M_SB_Paint"
       ],
-      "visual_options": {},
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
       "requirements": "",
       "file": "Exports/SM_GolQ_Grille.fbx",
       "stock": true,
@@ -641,9 +742,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.045,
+        0.034,
         0.265,
-        0.15
+        0.14
       ],
       "install_point": null,
       "materials": [
@@ -664,9 +765,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.045,
+        0.034,
         0.265,
-        0.15
+        0.14
       ],
       "install_point": null,
       "materials": [
@@ -687,9 +788,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0297,
+        1.0289,
         1.4619,
-        0.1577
+        0.1578
       ],
       "install_point": "Hood",
       "materials": [
@@ -866,7 +967,7 @@
       "dimensions_m": [
         0.14,
         0.42,
-        0.0403
+        0.0391
       ],
       "install_point": "AirIntake",
       "materials": [
@@ -880,6 +981,28 @@
       "unlock_stage": 2
     },
     {
+      "id": "golq.part_auxround",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.07,
+        0.606,
+        0.166
+      ],
+      "install_point": "AuxLamps",
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_LensAmber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_AuxRound.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
       "id": "golq.part_bumperfront_sport",
       "category": "Personalizados",
       "compatibility": [
@@ -888,7 +1011,7 @@
       "dimensions_m": [
         0.3816,
         1.584,
-        0.2875
+        0.3025
       ],
       "install_point": "Bumper_F",
       "materials": [
@@ -908,6 +1031,28 @@
       "file": "Parts/SM_GolQ_Part_BumperFront_Sport.fbx",
       "stock": false,
       "unlock_stage": 2
+    },
+    {
+      "id": "golq.part_exhaust_dual",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.332,
+        0.214,
+        0.094
+      ],
+      "install_point": "Exhaust",
+      "materials": [
+        "M_SB_Chrome",
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_Exhaust_Dual.fbx",
+      "stock": false,
+      "unlock_stage": 3
     },
     {
       "id": "golq.part_exhaust_sport",
@@ -931,15 +1076,64 @@
       "unlock_stage": 1
     },
     {
+      "id": "golq.part_fenderflares_wide",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        3.204,
+        1.76,
+        0.4819
+      ],
+      "install_point": "FenderFlares",
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_FenderFlares_Wide.fbx",
+      "stock": false,
+      "unlock_stage": 3
+    },
+    {
+      "id": "golq.part_frontsplitter",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.25,
+        1.5,
+        0.0815
+      ],
+      "install_point": "Splitter",
+      "materials": [
+        "M_SB_CarbonFiber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_FrontSplitter.fbx",
+      "stock": false,
+      "unlock_stage": 2
+    },
+    {
       "id": "golq.part_hood_scoop",
       "category": "Personalizados",
       "compatibility": [
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0297,
+        1.0289,
         1.4619,
-        0.1577
+        0.1578
       ],
       "install_point": "Hood",
       "materials": [
@@ -956,6 +1150,27 @@
       },
       "requirements": "remover capo de serie",
       "file": "Parts/SM_GolQ_Part_Hood_Scoop.fbx",
+      "stock": false,
+      "unlock_stage": 3
+    },
+    {
+      "id": "golq.part_rollcage",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        1.9597,
+        1.1677,
+        0.9868
+      ],
+      "install_point": "RollCage",
+      "materials": [
+        "M_SB_Steel"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_RollCage.fbx",
       "stock": false,
       "unlock_stage": 3
     },
@@ -1017,6 +1232,35 @@
       "unlock_stage": 2
     },
     {
+      "id": "golq.part_wing_race",
+      "category": "Personalizados",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.34,
+        1.482,
+        0.3286
+      ],
+      "install_point": "Spoiler",
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Plastic"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Part_Wing_Race.fbx",
+      "stock": false,
+      "unlock_stage": 3
+    },
+    {
       "id": "golq.rearplate",
       "category": "Carroceria",
       "compatibility": [
@@ -1024,8 +1268,8 @@
       ],
       "dimensions_m": [
         0.017,
-        0.5,
-        0.17
+        0.74,
+        0.215
       ],
       "install_point": null,
       "materials": [
@@ -1046,8 +1290,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.075,
-        0.126
+        0.085,
+        0.066
       ],
       "install_point": null,
       "materials": [
@@ -1067,8 +1311,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.075,
-        0.126
+        0.085,
+        0.066
       ],
       "install_point": null,
       "materials": [
@@ -1098,9 +1342,9 @@
       ],
       "visual_options": {},
       "requirements": "",
-      "file": "Exports/SM_GolQ_Rim_Classic13.fbx",
-      "stock": true,
-      "unlock_stage": 0
+      "file": "Parts/SM_GolQ_Rim_Classic13.fbx",
+      "stock": false,
+      "unlock_stage": 1
     },
     {
       "id": "golq.rim_competition13",
@@ -1149,6 +1393,74 @@
       "unlock_stage": 2
     },
     {
+      "id": "golq.rim_deepdish16",
+      "category": "Aros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.4264,
+        0.1892,
+        0.4264
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Steel",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Rim_DeepDish16.fbx",
+      "stock": false,
+      "unlock_stage": 3
+    },
+    {
+      "id": "golq.rim_disc15",
+      "category": "Aros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.401,
+        0.1716,
+        0.401
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_PaintPearl",
+        "M_SB_Chrome"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Rim_Disc15.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
+      "id": "golq.rim_mesh17",
+      "category": "Aros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.4518,
+        0.1716,
+        0.4518
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Rim_Mesh17.fbx",
+      "stock": false,
+      "unlock_stage": 2
+    },
+    {
       "id": "golq.rim_multispoke13",
       "category": "Aros",
       "compatibility": [
@@ -1193,6 +1505,52 @@
       "file": "Parts/SM_GolQ_Rim_Retro13.fbx",
       "stock": false,
       "unlock_stage": 1
+    },
+    {
+      "id": "golq.rim_sixspoke17",
+      "category": "Aros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.4518,
+        0.1716,
+        0.4518
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Rim_SixSpoke17.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
+      "id": "golq.rim_snowflake14",
+      "category": "Aros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.3756,
+        0.1628,
+        0.3756
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Rim_Snowflake14.fbx",
+      "stock": true,
+      "unlock_stage": 0
     },
     {
       "id": "golq.rim_sport513",
@@ -1345,8 +1703,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.255,
-        0.066
+        0.35,
+        0.07
       ],
       "install_point": null,
       "materials": [
@@ -1366,8 +1724,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.255,
-        0.066
+        0.35,
+        0.07
       ],
       "install_point": null,
       "materials": [
@@ -1380,15 +1738,57 @@
       "unlock_stage": 0
     },
     {
+      "id": "golq.taillower_l",
+      "category": "Lanternas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.028,
+        0.245,
+        0.056
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_TailLower_L.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.taillower_r",
+      "category": "Lanternas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.028,
+        0.245,
+        0.056
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_TailLower_R.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
       "id": "golq.tailgate",
       "category": "Carroceria",
       "compatibility": [
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.6414,
-        1.2581,
-        0.3696
+        0.6825,
+        1.2585,
+        0.3688
       ],
       "install_point": "Tailgate",
       "materials": [
@@ -1424,9 +1824,93 @@
       ],
       "visual_options": {},
       "requirements": "",
-      "file": "Exports/SM_GolQ_Tire_175_70R13.fbx",
+      "file": "Parts/SM_GolQ_Tire_175_70R13.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
+      "id": "golq.tire_185_60r14",
+      "category": "Pneus",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.5776,
+        0.185,
+        0.5776
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Tire_185_60R14.fbx",
       "stock": true,
       "unlock_stage": 0
+    },
+    {
+      "id": "golq.tire_195_40r17",
+      "category": "Pneus",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.5878,
+        0.195,
+        0.5878
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Tire_195_40R17.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
+      "id": "golq.tire_195_45r15",
+      "category": "Pneus",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.5565,
+        0.195,
+        0.5565
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Tire_195_45R15.fbx",
+      "stock": false,
+      "unlock_stage": 1
+    },
+    {
+      "id": "golq.tire_215_40r16",
+      "category": "Pneus",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.5784,
+        0.215,
+        0.5784
+      ],
+      "install_point": "Wheel_*",
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Parts/SM_GolQ_Tire_215_40R16.fbx",
+      "stock": false,
+      "unlock_stage": 1
     },
     {
       "id": "golq.turnsignal_fl",
@@ -1435,9 +1919,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.04,
+        0.085,
         0.095,
-        0.142
+        0.14
       ],
       "install_point": null,
       "materials": [
@@ -1456,9 +1940,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.04,
+        0.085,
         0.095,
-        0.142
+        0.14
       ],
       "install_point": null,
       "materials": [
@@ -1478,8 +1962,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.066,
-        0.066
+        0.1,
+        0.056
       ],
       "install_point": null,
       "materials": [
@@ -1499,8 +1983,8 @@
       ],
       "dimensions_m": [
         0.028,
-        0.066,
-        0.066
+        0.1,
+        0.056
       ],
       "install_point": null,
       "materials": [
@@ -1509,6 +1993,48 @@
       "visual_options": {},
       "requirements": "",
       "file": "Exports/SM_GolQ_TurnSignal_RR.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.ventbar_l",
+      "category": "Portas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.0674,
+        0.1147,
+        0.2096
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_VentBar_L.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.ventbar_r",
+      "category": "Portas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.0674,
+        0.1147,
+        0.2096
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_VentBar_R.fbx",
       "stock": true,
       "unlock_stage": 0
     },

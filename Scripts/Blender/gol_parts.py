@@ -13,7 +13,7 @@ EXT, LUZ, INT, CUS = "GolQ/Carroceria", "GolQ/Iluminacao", "GolQ/Interior", "Gol
 ROT = Matrix.Rotation
 
 
-def bumper(name, front, path=EXT, mat="Plastic", z0=0.335, z1=0.525, lip=False):
+def bumper(name, front, path=EXT, mat="Plastic", z0=0.315, z1=0.540, lip=False):
     """Para-choque em U: varre um perfil ao redor do canto da carroceria."""
     s = 1 if front else -1
     end = 1.905
@@ -53,53 +53,52 @@ def bumper(name, front, path=EXT, mat="Plastic", z0=0.335, z1=0.525, lip=False):
 
 def front_end():
     x = body.X_NOSE
-    parts = [sb.box("gbase", (x + 0.008, 0, 0.648), (0.02, 0.70, 0.150), EXT, "Plastic",
-                    bevel=0.006)]
+    parts = [sb.box("gbase", (x + 0.006, 0, 0.650), (0.022, 1.30, 0.165), EXT, "Plastic",
+                    bevel=0.008)]
     for i in range(5):
-        parts.append(sb.box("slat", (x + 0.022, 0, 0.597 + i * 0.026), (0.014, 0.66, 0.008),
+        parts.append(sb.box("slat", (x + 0.021, 0, 0.598 + i * 0.026), (0.014, 0.66, 0.008),
                             EXT, "Plastic", bevel=0.002))
-    parts.append(sb.box("gtrim", (x + 0.020, 0, 0.729), (0.018, 0.70, 0.010), EXT, "Chrome",
-                        bevel=0.003))
-    parts.append(sb.box("valance", (x + 0.004, 0, 0.548), (0.014, 1.38, 0.040), EXT, "Plastic",
+    parts.append(sb.box("valance", (x + 0.004, 0, 0.556), (0.014, 1.38, 0.022), EXT, "Paint",
                         bevel=0.004))
     grille = sb.join(parts, P + "Grille")
     grille["sb_category"] = "Grade frontal"
     sb.set_origin(grille, (x, 0, 0.65))
 
     for side, s in ((1, "L"), (-1, "R")):
-        bezel = sb.box("bz", (x + 0.006, side * 0.485, 0.648), (0.030, 0.265, 0.150), LUZ,
-                       "Plastic", bevel=0.010)
-        refl = sb.box("rf", (x + 0.022, side * 0.485, 0.648), (0.008, 0.240, 0.126), LUZ,
-                      "Chrome", bevel=0.003)
-        lens = sb.box("ln", (x + 0.030, side * 0.485, 0.648), (0.012, 0.228, 0.114), LUZ,
-                      "LensClear", bevel=0.005)
-        head = sb.join([bezel, refl, lens], P + f"Headlight_{s}")
+        lamps = [sb.box("bz", (x + 0.014, side * 0.503, 0.650), (0.022, 0.265, 0.140), LUZ,
+                        "Plastic", bevel=0.008)]
+        for cy in (0.437, 0.569):                       # farol duplo
+            lamps.append(sb.box("rf", (x + 0.024, side * cy, 0.650), (0.008, 0.122, 0.118), LUZ,
+                                "Chrome", bevel=0.003))
+            lamps.append(sb.box("ln", (x + 0.031, side * cy, 0.650), (0.012, 0.114, 0.108), LUZ,
+                                "LensClear", bevel=0.006))
+        head = sb.join(lamps, P + f"Headlight_{s}")
         head["sb_category"] = "Farois"
-        sig = sb.box(P + f"TurnSignal_F{s}", (x + 0.004, side * 0.671, 0.648),
-                     (0.040, 0.095, 0.142), LUZ, "LensAmber", bevel=0.012, category="Setas")
-        fog = sb.box(P + f"AuxLight_{s}", (1.908, side * 0.40, 0.40), (0.014, 0.15, 0.055), LUZ,
-                     "LensClear", bevel=0.005, category="Luzes auxiliares")
+        sig = sb.box(P + f"TurnSignal_F{s}", (x - 0.010, side * 0.690, 0.650),
+                     (0.085, 0.095, 0.140), LUZ, "LensAmber", bevel=0.020, category="Setas")
+        fog = sb.box(P + f"AuxLight_{s}", (1.908, side * 0.47, 0.375), (0.014, 0.17, 0.045), LUZ,
+                     "LensAmber", bevel=0.005, category="Luzes auxiliares")
         for o in (head, sig, fog):
-            sb.set_origin(o, sb.world_bounds([o])[0].lerp(sb.world_bounds([o])[1], 0.5))
+            lo, hi = sb.world_bounds([o])
+            sb.set_origin(o, lo.lerp(hi, 0.5))
 
 
 def rear_end():
     x = body.X_TAIL
     for side, s in ((1, "L"), (-1, "R")):
-        y = side * 0.595
-        specs = [(f"TailLight_{s}", y, 0.742, 0.255, 0.070, "LensRed", "Lanternas"),
-                 (f"BrakeLight_{s}", y - side * 0.020, 0.668, 0.215, 0.070, "LensRed",
-                  "Luzes de freio"),
-                 (f"TurnSignal_R{s}", y + side * 0.090, 0.668, 0.066, 0.070, "LensAmber", "Setas"),
-                 (f"ReverseLight_{s}", y - side * 0.170, 0.708, 0.075, 0.130, "LensClear",
-                  "Luzes auxiliares")]
+        specs = [(f"TailLight_{s}", 0.560, 0.793, 0.350, 0.074, "LensRed", "Lanternas"),
+                 (f"BrakeLight_{s}", 0.605, 0.718, 0.260, 0.070, "LensRed", "Luzes de freio"),
+                 (f"TurnSignal_R{s}", 0.685, 0.650, 0.100, 0.060, "LensAmber", "Setas"),
+                 (f"ReverseLight_{s}", 0.430, 0.718, 0.085, 0.070, "LensClear",
+                  "Luzes auxiliares"),
+                 (f"TailLower_{s}", 0.510, 0.650, 0.245, 0.060, "LensRed", "Lanternas")]
         for name, cy, cz, w, h, mat, cat in specs:
-            o = sb.box(P + name, (x - 0.014, cy, cz), (0.028, w, h - 0.004), LUZ, mat,
+            o = sb.box(P + name, (x - 0.014, side * cy, cz), (0.028, w, h - 0.004), LUZ, mat,
                        bevel=0.006, category=cat)
-            sb.set_origin(o, (x - 0.014, cy, cz))
-    trim = [sb.box("plate_recess", (x - 0.006, 0, 0.685), (0.012, 0.50, 0.170), EXT, "Plastic",
+            sb.set_origin(o, (x - 0.014, side * cy, cz))
+    trim = [sb.box("panel", (x - 0.006, 0, 0.722), (0.012, 0.74, 0.215), EXT, "Plastic",
                    bevel=0.004),
-            sb.box("plate", (x - 0.014, 0, 0.685), (0.006, 0.40, 0.130), EXT, "Aluminium",
+            sb.box("plate", (x - 0.014, 0, 0.695), (0.006, 0.40, 0.130), EXT, "Aluminium",
                    bevel=0.002)]
     o = sb.join(trim, P + "RearPlate")
     o["sb_category"] = "Carroceria"
@@ -124,6 +123,10 @@ def trim():
         sb.set_origin(mirror, (0.66, side * (HW - 0.02), 0.92))
         handle = sb.box(P + f"Handle_{s}", (-0.34, side * (HW + 0.004), 0.800),
                         (0.14, 0.022, 0.034), EXT, "Plastic", bevel=0.008, category="Portas")
+        vent = sb.box(P + f"VentBar_{s}", (0.40, side * (HW - 0.128), 1.035),
+                      (0.020, 0.012, 0.230), EXT, "Plastic", category="Portas",
+                      rot=ROT(math.radians(side * 27), 4, "X") @ ROT(math.radians(-12), 4, "Y"))
+        sb.parent_keep(vent, bpy.data.objects[P + f"Door_{s}"])
         for o in (mirror, handle):
             sb.parent_keep(o, bpy.data.objects[P + f"Door_{s}"])
     wipers = []
@@ -227,6 +230,90 @@ def door_cards():
         sb.parent_keep(o, bpy.data.objects[P + f"Door_{s}"])
 
 
+def tube(a, b, r, path, mat="Steel"):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    o = sb.lathe("t", [(-d.length / 2, 0.001), (-d.length / 2, r), (d.length / 2, r),
+                       (d.length / 2, 0.001)], 12, path, mat)
+    o.data.transform(d.to_track_quat("Y", "Z").to_matrix().to_4x4())
+    o.data.transform(Matrix.Translation((a + b) / 2))
+    return o
+
+
+def evolution_parts():
+    """Pecas dos estagios de evolucao (desenho proprio, sem marcas)."""
+    lamps = []
+    for y in (-0.22, 0.22):
+        for prof, mat in (([(-0.03, 0.001), (-0.03, 0.083), (0.022, 0.083), (0.022, 0.001)],
+                           "Plastic"),
+                          ([(0.020, 0.001), (0.020, 0.072), (0.034, 0.060), (0.040, 0.001)],
+                           "LensAmber")):
+            o = sb.lathe("l", prof, 28, CUS, mat)
+            o.data.transform(ROT(math.radians(-90), 4, "Z"))
+            o.data.transform(Matrix.Translation((1.888, y, 0.615)))
+            lamps.append(o)
+    o = sb.join(lamps, P + "Part_AuxRound")
+    sb.set_origin(o, (1.85, 0, 0.615))
+
+    split = [sb.box("p", (1.850, 0, 0.292), (0.25, 1.50, 0.022), CUS, "CarbonFiber", bevel=0.008)]
+    for y in (-0.74, 0.74):
+        split.append(sb.box("e", (1.855, y, 0.325), (0.20, 0.018, 0.075), CUS, "CarbonFiber",
+                            bevel=0.004))
+    o = sb.join(split, P + "Part_FrontSplitter")
+    sb.set_origin(o, (1.83, 0, 0.30))
+
+    flares = []
+    r0 = body.ARCH_R
+    for axle in (body.FRONT_AXLE, body.REAR_AXLE):
+        for side in (1, -1):
+            prof = [(r0 - 0.006, HW - 0.02), (r0 - 0.006, HW + 0.085), (r0 + 0.022, HW + 0.092),
+                    (r0 + 0.085, HW - 0.006)]
+            verts, faces, n, steps = [], [], len(prof), 24
+            for i in range(steps + 1):
+                a = math.radians(-8 + 196 * i / steps)
+                verts += [(axle + r * math.cos(a), side * y, body.WHEEL_R + r * math.sin(a))
+                          for r, y in prof]
+            for i in range(steps):
+                for j in range(n):
+                    k = (j + 1) % n
+                    faces.append([i*n + j, i*n + k, (i+1)*n + k, (i+1)*n + j])
+            faces += [list(range(n)), [steps*n + j for j in range(n)]]
+            flares.append(sb.mesh_object("f", verts, faces, CUS, "Paint"))
+    o = sb.join(flares, P + "Part_FenderFlares_Wide")
+    sb.set_origin(o, (0, 0, body.WHEEL_R))
+
+    tilt = ROT(math.radians(10), 4, "Y")
+    wing = [sb.box("b", (-1.76, 0, 1.285), (0.32, 1.46, 0.030), CUS, "Paint", bevel=0.012,
+                   rot=tilt)]
+    for y in (-0.73, 0.73):
+        wing.append(sb.box("e", (-1.75, y, 1.255), (0.34, 0.022, 0.17), CUS, "Paint", bevel=0.008))
+    for y in (-0.45, 0.45):
+        wing.append(tube((-1.64, y, 1.02), (-1.75, y, 1.28), 0.022, CUS, "Plastic"))
+    o = sb.join(wing, P + "Part_Wing_Race")
+    sb.set_origin(o, (-1.72, 0, 0.985))
+
+    cage = []
+    for y in (-0.56, 0.56):
+        k = y * 0.80
+        cage += [tube((-0.45, y, 0.27), (-0.45, k, 1.23), 0.024, CUS),
+                 tube((-0.45, k, 1.23), (-1.25, k, 0.93), 0.022, CUS),
+                 tube((-0.45, k, 1.23), (0.20, k, 1.22), 0.022, CUS),
+                 tube((0.20, k, 1.22), (0.66, y * 0.98, 0.84), 0.022, CUS),
+                 tube((0.66, y * 0.98, 0.84), (0.68, y, 0.27), 0.022, CUS)]
+    cage += [tube((-0.45, -0.448, 1.23), (-0.45, 0.448, 1.23), 0.024, CUS),
+             tube((-0.45, -0.55, 0.35), (-0.45, 0.448, 1.20), 0.020, CUS),
+             tube((0.20, -0.448, 1.22), (0.20, 0.448, 1.22), 0.022, CUS)]
+    o = sb.join(cage, P + "Part_RollCage")
+    sb.set_origin(o, (-0.45, 0, 0.27))
+
+    pipes = []
+    for y in (-0.40, -0.52):
+        pipes.append(tube((-1.62, y, 0.30), (-1.945, y, 0.30), 0.047, CUS, "Chrome"))
+        pipes.append(tube((-1.90, y, 0.30), (-1.952, y, 0.30), 0.036, CUS, "Rubber"))
+    o = sb.join(pipes, P + "Part_Exhaust_Dual")
+    sb.set_origin(o, (-1.80, -0.45, 0.30))
+
+
 def custom_parts():
     """Alternativas intercambiaveis. Ficam ocultas na cena padrao."""
     spoiler = [sb.box("wing", (-1.75, 0, 1.055), (0.20, 1.30, 0.028), CUS, "Paint", bevel=0.01,
@@ -273,6 +360,7 @@ def custom_parts():
     o = sb.join(intake, P + "Part_AirIntake_Cowl")
     sb.set_origin(o, (1.00, 0, body.top(1.00)))
 
+    evolution_parts()
     for o in bpy.data.collections["Personalizados"].objects:
         o["sb_category"] = "Personalizados"
         o.hide_set(True)
@@ -290,6 +378,10 @@ SOCKETS = {
     "Spoiler": ((-1.72, 0, 0.985), "Spoiler"),
     "SideSkirts": ((0, 0, 0.23), "SideSkirts"),
     "Exhaust": ((-1.80, -0.45, 0.30), "Exhaust"),
+    "AuxLamps": ((1.85, 0, 0.615), "AuxLamps"),
+    "Splitter": ((1.83, 0, 0.30), "Splitter"),
+    "FenderFlares": ((0, 0, body.WHEEL_R), "FenderFlares"),
+    "RollCage": ((-0.45, 0, 0.27), "RollCage"),
     "AirIntake": ((1.00, 0, body.top(1.00)), "AirIntake"),
     "Seat_FL": ((0.0, 0.34, 0.26), "Seat"),
     "Seat_FR": ((0.0, -0.34, 0.26), "Seat"),

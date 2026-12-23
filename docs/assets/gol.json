@@ -1,0 +1,111 @@
+{
+ "spec": {
+  "wheelbase": 2.358,
+  "track_front": 1.35,
+  "track_rear": 1.37
+ },
+ "axles": {
+  "front": 1.165,
+  "rear": -1.193
+ },
+ "stages": {
+  "0": {
+   "name": "original de fabrica",
+   "ride_height_mm": 0,
+   "track_extra_mm": 0,
+   "wheel": [
+    "Snowflake",
+    "185_60R14",
+    14
+   ],
+   "paint": [
+    0.45,
+    0.012,
+    0.012
+   ],
+   "parts": [],
+   "rims": [],
+   "hide": []
+  },
+  "1": {
+   "name": "rua",
+   "ride_height_mm": -70,
+   "track_extra_mm": 0,
+   "wheel": [
+    "SixSpoke",
+    "195_40R17",
+    17
+   ],
+   "paint": [
+    0.16,
+    0.36,
+    0.34
+   ],
+   "parts": [
+    "Part_AuxRound"
+   ],
+   "rims": [
+    "Rim_SixSpoke17"
+   ],
+   "hide": []
+  },
+  "2": {
+   "name": "preparacao",
+   "ride_height_mm": -85,
+   "track_extra_mm": 0,
+   "wheel": [
+    "Mesh",
+    "195_40R17",
+    17
+   ],
+   "paint": [
+    0.012,
+    0.014,
+    0.025
+   ],
+   "parts": [
+    "Part_AuxRound",
+    "Part_FrontSplitter",
+    "Part_SideSkirts_Sport",
+    "Part_Spoiler_Sport",
+    "Part_Exhaust_Sport"
+   ],
+   "rims": [
+    "Rim_Mesh17"
+   ],
+   "hide": [
+    "Exhaust_Stock"
+   ]
+  },
+  "3": {
+   "name": "competicao",
+   "ride_height_mm": -95,
+   "track_extra_mm": 90,
+   "wheel": [
+    "DeepDish",
+    "215_40R16",
+    16
+   ],
+   "paint": [
+    0.004,
+    0.13,
+    0.055
+   ],
+   "parts": [
+    "Part_AuxRound",
+    "Part_FrontSplitter",
+    "Part_SideSkirts_Sport",
+    "Part_FenderFlares_Wide",
+    "Part_Wing_Race",
+    "Part_RollCage",
+    "Part_Exhaust_Dual"
+   ],
+   "rims": [
+    "Rim_DeepDish16"
+   ],
+   "hide": [
+    "Exhaust_Stock"
+   ]
+  }
+ }
+}

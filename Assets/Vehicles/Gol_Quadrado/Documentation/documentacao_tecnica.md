@@ -41,13 +41,22 @@ A distribuição das peças entre os estágios é uma proposta, a ajustar no des
 
 ## Limitações conhecidas
 - Superfícies facetadas e sem os vincos, borrachas de vidro e detalhes finos do carro real.
-- Frente inspirada no desenho de faróis retangulares; não representa um ano-modelo específico.
+- Frente de faróis duplos baseada em foto do Gol esportivo 1.8 enviada pelo autor; o ano exato não foi confirmado.
 - Caixas de roda, assoalho e interior simplificados; motor não modelado.
-- O aro clássico não reproduz a calota ou roda de fábrica de uma versão determinada.
-- Não há comparação com fotos ou desenhos de referência.
+- A roda de série (`Snowflake14`) aproxima a roda de liga da foto; não foi medida.
+- A comparação com as fotos foi visual, sem sobreposição nem desenho técnico.
 
 ## Origem e licença
 Geometria, materiais e renders gerados pelos scripts deste repositório, sem modelos de terceiros
 nem extraídos de outros jogos. Licença dos ativos: CC BY 4.0.
 "Volkswagen" e "Gol" são marcas de seus titulares; este projeto não tem vínculo com a fabricante e
 os modelos não trazem logotipos.
+
+## Jogo web (`docs/`)
+- `js/physics.js`: modelo de veículo com pneus (ângulo de deriva e círculo de atrito), transferência de peso,
+  tração dianteira, curva de torque, câmbio automático de 5 marchas, freio de mão e ré.
+- Massa, torque e relações são estimativas; os ganhos por estágio são decisão de jogo.
+- Medido nos testes (fábrica / competição): 0–100 km/h em 9,4 / 5,7 s; máxima de 181 / 205 km/h;
+  100–0 em 46 / 31 m.
+- Limites: sem colisão com árvores e casas (há uma barreira invisível), sem adversários, sem irregularidade de piso.
+- A física do jogo web não é transferida para a Unreal; lá será usado o Chaos Vehicle.

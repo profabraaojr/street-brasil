@@ -17,10 +17,10 @@ REQUIRED = """Structure Hood Tailgate Door_L Door_R Fender_L Fender_R Bumper_F B
 Headlight_L Headlight_R TailLight_L TailLight_R BrakeLight_L BrakeLight_R TurnSignal_FL
 TurnSignal_FR TurnSignal_RL TurnSignal_RR Mirror_L Mirror_R Glass_Windshield Glass_Rear
 Glass_Door_L Glass_Door_R Glass_Quarter_L Glass_Quarter_R Seat_FL Seat_FR Seat_Rear Dashboard
-SteeringWheel Console GearLever Rim_Classic13 Tire_175_70R13 Hub BrakeDisc BrakeDrum
+SteeringWheel Console GearLever Rim_Snowflake14 Tire_185_60R14 Hub BrakeDisc BrakeDrum
 Caliper""".split()
 SOCKETS = """Hood Tailgate Door_L Door_R Bumper_F Bumper_R Grille Spoiler SideSkirts Exhaust
-AirIntake Seat_FL Seat_FR SteeringWheel GearLever Wheel_FL Wheel_FR Wheel_RL Wheel_RR""".split()
+AirIntake AuxLamps Splitter FenderFlares RollCage Seat_FL Seat_FR SteeringWheel GearLever Wheel_FL Wheel_FR Wheel_RL Wheel_RR""".split()
 NAME_RE = re.compile(r"^(SM_GolQ_[A-Za-z0-9_]+|INST_[A-Za-z]+_[FR][LR]|SOCKET_[A-Za-z_]+)$")
 
 
@@ -148,7 +148,7 @@ def selftest():
         "duplicada": duplicate,
         "material": lambda: mesh("Hood").data.materials.clear(),
         "normais inconsistentes": lambda: flip("Seat_Rear", True),
-        "normais invertidas": lambda: flip("Tire_175_70R13", False),
+        "normais invertidas": lambda: flip("Tire_185_60R14", False),
     }
     failed = 0
     for expected, inject in cases.items():
