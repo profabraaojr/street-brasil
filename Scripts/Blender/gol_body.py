@@ -7,6 +7,7 @@ mantem as folgas alinhadas entre pecas vizinhas.
 import math
 
 import bpy
+from mathutils import Vector
 import bmesh
 
 import sb_common as sb
@@ -61,8 +62,8 @@ def half_width(x):
 
 
 def belt(x):
-    return interp(x, [(1.83, 0.755), (1.60, 0.790), (X_COWL, 0.875), (-1.2, 0.920),
-                      (-1.83, 0.935)])
+    return interp(x, [(1.83, 0.755), (1.60, 0.790), (X_COWL, 0.875), (-1.2, 0.915),
+                      (-1.83, 0.912)])
 
 
 def top(x):
@@ -71,7 +72,7 @@ def top(x):
         return belt(x) + 0.045
     return interp(x, [(X_COWL, belt(X_COWL) + 0.045), (X_WS_TOP, HEIGHT - 0.040),
                       (-0.20, HEIGHT), (-0.90, HEIGHT - 0.008),
-                      (X_ROOF_END, HEIGHT - 0.045), (-1.45, 1.165), (X_DECK, 0.990), (-1.83, 0.945)])
+                      (X_ROOF_END, HEIGHT - 0.045), (-1.45, 1.165), (X_DECK, 0.978), (-1.83, 0.938)])
 
 
 def bottom(x):
@@ -94,9 +95,12 @@ def section(x):
     z1 = max(0.300, zb + 0.012)
     z2 = max(0.500, z1 + 0.014)
     z3 = max(0.690, z2 + 0.020)
-    return [(w - 0.030, zb), (w - 0.004, z1), (w, z2), (w - 0.002, min(z3, b - 0.015)),
+    base = [(w - 0.030, zb), (w - 0.004, z1), (w, z2), (w + 0.005, min(z3 + 0.09, b - 0.055)),
             (w - 0.018, b), (w - 0.055, b + 0.018), (y5, z5), (y5 - 0.048, z6),
             (min(0.36, y5 - 0.12), b + 0.018 + max(0.022, h - 0.020)), (0.0, top(x))]
+    r7, r8, r9 = base[7], base[8], base[9]
+    crown = lambda p, q, lift: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + lift * min(1.0, h / 0.3))
+    return base[:8] + [crown(r7, r8, 0.009), r8, crown(r8, r9, 0.006), r9]
 
 
 def stations():
@@ -110,7 +114,12 @@ def stations():
     for x in sorted(xs, reverse=True):
         if not out or out[-1] - x > 0.008:
             out.append(x)
-    return out
+    dense = [out[0]]
+    for x in out[1:]:
+        n = int((dense[-1] - x) / 0.08) + 1
+        start = dense[-1]
+        dense += [round(start + (x - start) * k / n, 4) for k in range(1, n + 1)]
+    return dense
 
 
 def classify(xm, j, side):
@@ -172,7 +181,7 @@ def build_shell():
     for i in range(len(xs) - 1):
         xm = (xs[i] + xs[i + 1]) / 2
         for side in (1, -1):
-            for j in range(9):
+            for j in range(len(rows[i]) - 1):
                 panel, mat = classify(xm, j, side)
                 quad = [(lean(xs[i], j), side * rows[i][j][0], rows[i][j][1]),
                         (lean(xs[i + 1], j), side * rows[i + 1][j][0], rows[i + 1][j][1]),
@@ -183,7 +192,7 @@ def build_shell():
     # tampas dianteira e traseira, fechadas em faixas horizontais
     for idx, x in ((0, X_NOSE), (-1, X_TAIL)):
         ring = rows[idx]
-        for j in range(9):
+        for j in range(len(ring) - 1):
             (y0, z0), (y1, z1) = ring[j], ring[j + 1]
             if idx == 0:
                 add("Structure", "Paint", [(x, -y0, z0), (x, y0, z0), (x, y1, z1), (x, -y1, z1)])
@@ -236,6 +245,33 @@ def _core(p):
     return Vector((max(-1.4, min(1.4, p.x)), 0.0, 0.55))
 
 
+def seal(name, data, radius=0.0085):
+    """Borracha: tubo ao longo do contorno de cada vidro."""
+    count = {}
+    for face in data["faces"]:
+        for a, b in zip(face, face[1:] + face[:1]):
+            key = (min(a, b), max(a, b))
+            count[key] = count.get(key, 0) + 1
+    verts, faces, sides = [], [], 8
+    for (a, b), n in count.items():
+        if n != 1:
+            continue
+        p, q = Vector(data["verts"][a]), Vector(data["verts"][b])
+        axis = (q - p).normalized()
+        u = axis.orthogonal().normalized()
+        v = axis.cross(u)
+        p, q = p - axis * radius * 0.6, q + axis * radius * 0.6      # cobre as juntas
+        base = len(verts)
+        for end in (p, q):
+            verts += [end + (u * math.cos(2 * math.pi * k / sides)
+                             + v * math.sin(2 * math.pi * k / sides)) * radius for k in range(sides)]
+        faces += [[base + k, base + (k + 1) % sides, base + sides + (k + 1) % sides,
+                   base + sides + k] for k in range(sides)]
+        faces += [[base + k for k in range(sides)][::-1], [base + sides + k for k in range(sides)]]
+    return sb.mesh_object(sb.PREFIX + name, verts, faces, "GolQ/Vidros", "Rubber",
+                          category="Vidros")
+
+
 def build_liners():
     """Caixas de roda, assoalho e parede corta-fogo (fazem parte da estrutura)."""
     out = []
@@ -280,4 +316,11 @@ def build_body():
     for child, parent in (("Glass_Door_L", "Door_L"), ("Glass_Door_R", "Door_R"),
                           ("Glass_Rear", "Tailgate")):
         sb.parent_keep(objs[child], objs[parent])
+    for name, data in panels.items():
+        if not name.startswith("Glass"):
+            continue
+        ring = seal(name.replace("Glass", "Seal"), data)
+        parent = {"Glass_Door_L": "Door_L", "Glass_Door_R": "Door_R", "Glass_Rear": "Tailgate"}
+        if name in parent:
+            sb.parent_keep(ring, objs[parent[name]])
     return objs

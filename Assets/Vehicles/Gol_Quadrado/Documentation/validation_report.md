@@ -1,6 +1,6 @@
 # Relatorio de validacao (Blender)
 
-FBX reimportados: 86
+FBX reimportados: 99
 Erros: 0
 
 

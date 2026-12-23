@@ -101,6 +101,139 @@
   },
   "parts": [
     {
+      "id": "golq.antenna",
+      "category": "Acabamentos",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.1974,
+        0.008,
+        0.4829
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Antenna.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.archlip_fl",
+      "category": "Para-lamas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.7556,
+        0.045,
+        0.4044
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Exports/SM_GolQ_ArchLip_FL.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.archlip_fr",
+      "category": "Para-lamas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.7556,
+        0.045,
+        0.4044
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Exports/SM_GolQ_ArchLip_FR.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.archlip_rl",
+      "category": "Para-lamas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.7556,
+        0.045,
+        0.4044
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Exports/SM_GolQ_ArchLip_RL.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.archlip_rr",
+      "category": "Para-lamas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.7556,
+        0.045,
+        0.4044
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "visual_options": {
+        "paint": [
+          "Paint",
+          "PaintMetallic",
+          "PaintPearl",
+          "CarbonFiber"
+        ]
+      },
+      "requirements": "",
+      "file": "Exports/SM_GolQ_ArchLip_RR.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
       "id": "golq.auxlight_l",
       "category": "Luzes auxiliares",
       "compatibility": [
@@ -388,8 +521,8 @@
       ],
       "dimensions_m": [
         1.2186,
-        0.2646,
-        1.0221
+        0.2687,
+        1.022
       ],
       "install_point": "Door_L",
       "materials": [
@@ -417,8 +550,8 @@
       ],
       "dimensions_m": [
         1.2186,
-        0.2646,
-        1.0221
+        0.2687,
+        1.022
       ],
       "install_point": "Door_R",
       "materials": [
@@ -466,8 +599,8 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0879,
-        0.1082,
+        1.0875,
+        0.1132,
         0.6751
       ],
       "install_point": null,
@@ -494,8 +627,8 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0879,
-        0.1082,
+        1.0875,
+        0.1132,
         0.6751
       ],
       "install_point": null,
@@ -512,6 +645,27 @@
       },
       "requirements": "",
       "file": "Exports/SM_GolQ_Fender_R.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.fuelcap",
+      "category": "Carroceria",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.124,
+        0.017,
+        0.124
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_FuelCap.fbx",
       "stock": true,
       "unlock_stage": 0
     },
@@ -546,8 +700,8 @@
       ],
       "dimensions_m": [
         1.2177,
-        0.1573,
-        0.3836
+        0.1566,
+        0.3838
       ],
       "install_point": null,
       "materials": [
@@ -567,8 +721,8 @@
       ],
       "dimensions_m": [
         1.2177,
-        0.1573,
-        0.3836
+        0.1566,
+        0.3838
       ],
       "install_point": null,
       "materials": [
@@ -587,9 +741,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.8373,
-        0.1544,
-        0.3478
+        0.838,
+        0.1535,
+        0.3449
       ],
       "install_point": null,
       "materials": [
@@ -608,9 +762,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.8373,
-        0.1544,
-        0.3478
+        0.838,
+        0.1535,
+        0.3449
       ],
       "install_point": null,
       "materials": [
@@ -629,9 +783,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.4671,
-        1.2588,
-        0.2701
+        0.4664,
+        1.2534,
+        0.2849
       ],
       "install_point": null,
       "materials": [
@@ -650,9 +804,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.5797,
-        1.2852,
-        0.4059
+        0.5788,
+        1.2856,
+        0.4108
       ],
       "install_point": null,
       "materials": [
@@ -788,9 +942,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0289,
+        1.0273,
         1.4619,
-        0.1578
+        0.158
       ],
       "install_point": "Hood",
       "materials": [
@@ -1131,9 +1285,9 @@
         "gol_quadrado"
       ],
       "dimensions_m": [
-        1.0289,
+        1.0273,
         1.4619,
-        0.1578
+        0.158
       ],
       "install_point": "Hood",
       "materials": [
@@ -1576,6 +1730,132 @@
       "unlock_stage": 1
     },
     {
+      "id": "golq.seal_door_l",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        1.2375,
+        0.1723,
+        0.4007
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Door_L.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.seal_door_r",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        1.2373,
+        0.1723,
+        0.4007
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Door_R.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.seal_quarter_l",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.8582,
+        0.1703,
+        0.3646
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Quarter_L.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.seal_quarter_r",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.8583,
+        0.1703,
+        0.3646
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Quarter_R.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.seal_rear",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.4843,
+        1.2758,
+        0.3012
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Rear.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
+      "id": "golq.seal_windshield",
+      "category": "Vidros",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.597,
+        1.3078,
+        0.4266
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_Seal_Windshield.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
       "id": "golq.seat_fl",
       "category": "Bancos",
       "compatibility": [
@@ -1674,8 +1954,8 @@
       ],
       "dimensions_m": [
         3.672,
-        1.576,
-        1.135
+        1.586,
+        1.14
       ],
       "install_point": null,
       "materials": [
@@ -1780,15 +2060,36 @@
       "unlock_stage": 0
     },
     {
+      "id": "golq.tailribs",
+      "category": "Lanternas",
+      "compatibility": [
+        "gol_quadrado"
+      ],
+      "dimensions_m": [
+        0.004,
+        1.46,
+        0.17
+      ],
+      "install_point": null,
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "visual_options": {},
+      "requirements": "",
+      "file": "Exports/SM_GolQ_TailRibs.fbx",
+      "stock": true,
+      "unlock_stage": 0
+    },
+    {
       "id": "golq.tailgate",
       "category": "Carroceria",
       "compatibility": [
         "gol_quadrado"
       ],
       "dimensions_m": [
-        0.6825,
-        1.2585,
-        0.3688
+        0.6814,
+        1.253,
+        0.3803
       ],
       "install_point": "Tailgate",
       "materials": [

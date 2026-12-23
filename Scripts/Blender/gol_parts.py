@@ -314,6 +314,42 @@ def evolution_parts():
     sb.set_origin(o, (-1.80, -0.45, 0.30))
 
 
+def details():
+    """Ressaltos das caixas de roda, frisos das lanternas, bocal e antena."""
+    r0 = body.ARCH_R
+    for tag, axle in (("F", body.FRONT_AXLE), ("R", body.REAR_AXLE)):
+        for side, s in ((1, "L"), (-1, "R")):
+            x = axle
+            y = body.half_width(x)
+            prof = [(r0 - 0.004, y - 0.030), (r0 - 0.004, y + 0.012), (r0 + 0.014, y + 0.015),
+                    (r0 + 0.040, y - 0.006)]
+            verts, faces, n, steps = [], [], len(prof), 32
+            for i in range(steps + 1):
+                a = math.radians(-4 + 188 * i / steps)
+                verts += [(axle + r * math.cos(a), side * yy, body.WHEEL_R + r * math.sin(a))
+                          for r, yy in prof]
+            for i in range(steps):
+                for j in range(n):
+                    k = (j + 1) % n
+                    faces.append([i*n + j, i*n + k, (i+1)*n + k, (i+1)*n + j])
+            faces += [list(range(n)), [steps*n + j for j in range(n)]]
+            sb.mesh_object(P + f"ArchLip_{tag}{s}", verts, faces, EXT, "Paint",
+                           category="Para-lamas")
+    ribs = []
+    for side in (1, -1):
+        for z in (0.650, 0.694, 0.718, 0.742, 0.770, 0.793, 0.816):
+            ribs.append(sb.box("r", (body.X_TAIL - 0.0295, side * 0.565, z), (0.004, 0.330, 0.004),
+                               LUZ, "Plastic"))
+    sb.join(ribs, P + "TailRibs")["sb_category"] = "Lanternas"
+    cap = sb.lathe(P + "FuelCap", [(-0.008, 0.001), (-0.008, 0.062), (0.006, 0.058),
+                                   (0.009, 0.001)], 28, EXT, "Plastic", category="Carroceria")
+    cap.location = (-1.58, -(body.half_width(-1.58) + 0.004), 0.80)
+    cap.rotation_euler.z = math.pi
+    antenna = tube((0.93, -0.66, 0.86), (0.74, -0.66, 1.34), 0.004, EXT, "Plastic")
+    antenna.name = antenna.data.name = P + "Antenna"
+    antenna["sb_category"] = "Acabamentos"
+
+
 def custom_parts():
     """Alternativas intercambiaveis. Ficam ocultas na cena padrao."""
     spoiler = [sb.box("wing", (-1.75, 0, 1.055), (0.20, 1.30, 0.028), CUS, "Paint", bevel=0.01,
@@ -403,5 +439,6 @@ def build_all():
     trim()
     interior()
     door_cards()
+    details()
     custom_parts()
     build_sockets()

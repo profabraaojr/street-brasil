@@ -170,7 +170,7 @@ def export_skeletal():
 def export_lod3(objs):
     """Malha unica para trafego distante: exterior de serie + rodas."""
     skip = ("Part_", "Seat", "Dashboard", "Steering", "Console", "GearLever", "DoorCard",
-            "Rim_", "Tire_", "Hub", "Brake", "Caliper", "Wipers", "Handle")
+            "Rim_", "Tire_", "Hub", "Brake", "Caliper", "Wipers", "Handle", "Seal_", "TailRibs", "Antenna", "FuelCap")
     bpy.context.view_layer.update()
     copies = []
     for o in objs:
