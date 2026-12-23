@@ -1,0 +1,2032 @@
+{
+  "vehicle": "gol_quadrado",
+  "units": "m",
+  "axes": "+X frente, +Y esquerda, +Z cima",
+  "assets": {
+    "SM_GolQ_AuxLight_L": {
+      "file": "Exports/SM_GolQ_AuxLight_L.fbx",
+      "category": "Luzes auxiliares",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.908,
+        0.4,
+        0.4
+      ],
+      "size_m": [
+        0.014,
+        0.15,
+        0.055
+      ],
+      "materials": [
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_AuxLight_R": {
+      "file": "Exports/SM_GolQ_AuxLight_R.fbx",
+      "category": "Luzes auxiliares",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.908,
+        -0.4,
+        0.4
+      ],
+      "size_m": [
+        0.014,
+        0.15,
+        0.055
+      ],
+      "materials": [
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_BrakeDisc": {
+      "file": "Exports/SM_GolQ_BrakeDisc.fbx",
+      "category": "Freios",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.24,
+        0.02,
+        0.24
+      ],
+      "materials": [
+        "M_SB_Steel"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        384,
+        192,
+        84
+      ],
+      "default": true
+    },
+    "SM_GolQ_BrakeDrum": {
+      "file": "Exports/SM_GolQ_BrakeDrum.fbx",
+      "category": "Freios",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.216,
+        0.06,
+        0.216
+      ],
+      "materials": [
+        "M_SB_Steel"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        384,
+        192,
+        84
+      ],
+      "default": true
+    },
+    "SM_GolQ_BrakeLight_L": {
+      "file": "Exports/SM_GolQ_BrakeLight_L.fbx",
+      "category": "Luzes de freio",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        0.575,
+        0.668
+      ],
+      "size_m": [
+        0.028,
+        0.215,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_BrakeLight_R": {
+      "file": "Exports/SM_GolQ_BrakeLight_R.fbx",
+      "category": "Luzes de freio",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        -0.575,
+        0.668
+      ],
+      "size_m": [
+        0.028,
+        0.215,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Bumper_F": {
+      "file": "Exports/SM_GolQ_Bumper_F.fbx",
+      "category": "Para-choques",
+      "parent": null,
+      "socket": "Bumper_F",
+      "location": [
+        1.83,
+        0.0,
+        0.43
+      ],
+      "size_m": [
+        0.3776,
+        1.584,
+        0.19
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        260,
+        130,
+        56
+      ],
+      "default": true
+    },
+    "SM_GolQ_Bumper_R": {
+      "file": "Exports/SM_GolQ_Bumper_R.fbx",
+      "category": "Para-choques",
+      "parent": null,
+      "socket": "Bumper_R",
+      "location": [
+        -1.83,
+        0.0,
+        0.43
+      ],
+      "size_m": [
+        0.3776,
+        1.584,
+        0.19
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        260,
+        130,
+        56
+      ],
+      "default": true
+    },
+    "SM_GolQ_Caliper": {
+      "file": "Exports/SM_GolQ_Caliper.fbx",
+      "category": "Pincas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.0747,
+        0.05,
+        0.1748
+      ],
+      "materials": [
+        "M_SB_Aluminium"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        84,
+        42,
+        18
+      ],
+      "default": true
+    },
+    "SM_GolQ_Console": {
+      "file": "Exports/SM_GolQ_Console.fbx",
+      "category": "Console",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.62,
+        0.22,
+        0.405
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Aluminium"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": true
+    },
+    "SM_GolQ_Dashboard": {
+      "file": "Exports/SM_GolQ_Dashboard.fbx",
+      "category": "Painel",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.332,
+        1.4,
+        0.316
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        1280,
+        640,
+        280
+      ],
+      "default": true
+    },
+    "SM_GolQ_DoorCard_L": {
+      "file": "Exports/SM_GolQ_DoorCard_L.fbx",
+      "category": "Portas",
+      "parent": "SM_GolQ_Door_L",
+      "socket": null,
+      "location": [
+        0.74,
+        0.768,
+        0.6
+      ],
+      "size_m": [
+        1.16,
+        0.072,
+        0.505
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Fabric"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": true
+    },
+    "SM_GolQ_DoorCard_R": {
+      "file": "Exports/SM_GolQ_DoorCard_R.fbx",
+      "category": "Portas",
+      "parent": "SM_GolQ_Door_R",
+      "socket": null,
+      "location": [
+        0.74,
+        -0.768,
+        0.6
+      ],
+      "size_m": [
+        1.16,
+        0.072,
+        0.505
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Fabric"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": true
+    },
+    "SM_GolQ_Door_L": {
+      "file": "Exports/SM_GolQ_Door_L.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": "Door_L",
+      "location": [
+        0.74,
+        0.768,
+        0.6
+      ],
+      "size_m": [
+        1.2186,
+        0.2649,
+        1.0219
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        244,
+        122,
+        52
+      ],
+      "default": true
+    },
+    "SM_GolQ_Door_R": {
+      "file": "Exports/SM_GolQ_Door_R.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": "Door_R",
+      "location": [
+        0.74,
+        -0.768,
+        0.6
+      ],
+      "size_m": [
+        1.2186,
+        0.2649,
+        1.0219
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        244,
+        122,
+        52
+      ],
+      "default": true
+    },
+    "SM_GolQ_Exhaust_Stock": {
+      "file": "Exports/SM_GolQ_Exhaust_Stock.fbx",
+      "category": "Escapamentos",
+      "parent": null,
+      "socket": "Exhaust",
+      "location": [
+        -1.8,
+        -0.45,
+        0.3
+      ],
+      "size_m": [
+        0.22,
+        0.044,
+        0.044
+      ],
+      "materials": [
+        "M_SB_Steel"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        160,
+        80,
+        34
+      ],
+      "default": true
+    },
+    "SM_GolQ_Fender_L": {
+      "file": "Exports/SM_GolQ_Fender_L.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.0879,
+        0.1083,
+        0.675
+      ],
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        448,
+        224,
+        98
+      ],
+      "default": true
+    },
+    "SM_GolQ_Fender_R": {
+      "file": "Exports/SM_GolQ_Fender_R.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.0879,
+        0.1083,
+        0.675
+      ],
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        448,
+        224,
+        98
+      ],
+      "default": true
+    },
+    "SM_GolQ_GearLever": {
+      "file": "Exports/SM_GolQ_GearLever.fbx",
+      "category": "Alavanca de cambio",
+      "parent": null,
+      "socket": "GearLever",
+      "location": [
+        0.25,
+        0.0,
+        0.42
+      ],
+      "size_m": [
+        0.11,
+        0.11,
+        0.2325
+      ],
+      "materials": [
+        "M_SB_Leather",
+        "M_SB_Chrome",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        308,
+        154,
+        66
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Door_L": {
+      "file": "Exports/SM_GolQ_Glass_Door_L.fbx",
+      "category": "Vidros",
+      "parent": "SM_GolQ_Door_L",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.2177,
+        0.1577,
+        0.3848
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        68,
+        68,
+        68
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Door_R": {
+      "file": "Exports/SM_GolQ_Glass_Door_R.fbx",
+      "category": "Vidros",
+      "parent": "SM_GolQ_Door_R",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.2177,
+        0.1577,
+        0.3848
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        68,
+        68,
+        68
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Quarter_L": {
+      "file": "Exports/SM_GolQ_Glass_Quarter_L.fbx",
+      "category": "Vidros",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.5985,
+        0.1543,
+        0.3478
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        68,
+        68,
+        68
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Quarter_R": {
+      "file": "Exports/SM_GolQ_Glass_Quarter_R.fbx",
+      "category": "Vidros",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.5985,
+        0.1543,
+        0.3478
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        68,
+        68,
+        68
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Rear": {
+      "file": "Exports/SM_GolQ_Glass_Rear.fbx",
+      "category": "Vidros",
+      "parent": "SM_GolQ_Tailgate",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3608,
+        1.2585,
+        0.2363
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        156,
+        78,
+        34
+      ],
+      "default": true
+    },
+    "SM_GolQ_Glass_Windshield": {
+      "file": "Exports/SM_GolQ_Glass_Windshield.fbx",
+      "category": "Vidros",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.5807,
+        1.2852,
+        0.4055
+      ],
+      "materials": [
+        "M_SB_Glass"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        116,
+        58,
+        24
+      ],
+      "default": true
+    },
+    "SM_GolQ_Grille": {
+      "file": "Exports/SM_GolQ_Grille.fbx",
+      "category": "Grade frontal",
+      "parent": null,
+      "socket": "Grille",
+      "location": [
+        1.83,
+        0.0,
+        0.65
+      ],
+      "size_m": [
+        0.032,
+        1.38,
+        0.206
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        864,
+        432,
+        190
+      ],
+      "default": true
+    },
+    "SM_GolQ_Handle_L": {
+      "file": "Exports/SM_GolQ_Handle_L.fbx",
+      "category": "Portas",
+      "parent": "SM_GolQ_Door_L",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.14,
+        0.022,
+        0.034
+      ],
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Handle_R": {
+      "file": "Exports/SM_GolQ_Handle_R.fbx",
+      "category": "Portas",
+      "parent": "SM_GolQ_Door_R",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.14,
+        0.022,
+        0.034
+      ],
+      "materials": [
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Headlight_L": {
+      "file": "Exports/SM_GolQ_Headlight_L.fbx",
+      "category": "Farois",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.8435,
+        0.485,
+        0.648
+      ],
+      "size_m": [
+        0.045,
+        0.265,
+        0.15
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome",
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": true
+    },
+    "SM_GolQ_Headlight_R": {
+      "file": "Exports/SM_GolQ_Headlight_R.fbx",
+      "category": "Farois",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.8435,
+        -0.485,
+        0.648
+      ],
+      "size_m": [
+        0.045,
+        0.265,
+        0.15
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome",
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": true
+    },
+    "SM_GolQ_Hood": {
+      "file": "Exports/SM_GolQ_Hood.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": "Hood",
+      "location": [
+        0.8,
+        0.0,
+        0.92
+      ],
+      "size_m": [
+        1.0297,
+        1.4619,
+        0.1577
+      ],
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        644,
+        322,
+        140
+      ],
+      "default": true
+    },
+    "SM_GolQ_Hub": {
+      "file": "Exports/SM_GolQ_Hub.fbx",
+      "category": "Cubos",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.144,
+        0.085,
+        0.144
+      ],
+      "materials": [
+        "M_SB_Steel"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        384,
+        192,
+        84
+      ],
+      "default": true
+    },
+    "SM_GolQ_Mirror_L": {
+      "file": "Exports/SM_GolQ_Mirror_L.fbx",
+      "category": "Retrovisores",
+      "parent": "SM_GolQ_Door_L",
+      "socket": null,
+      "location": [
+        0.66,
+        0.768,
+        0.92
+      ],
+      "size_m": [
+        0.098,
+        0.19,
+        0.118
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        404,
+        202,
+        88
+      ],
+      "default": true
+    },
+    "SM_GolQ_Mirror_R": {
+      "file": "Exports/SM_GolQ_Mirror_R.fbx",
+      "category": "Retrovisores",
+      "parent": "SM_GolQ_Door_R",
+      "socket": null,
+      "location": [
+        0.66,
+        -0.768,
+        0.92
+      ],
+      "size_m": [
+        0.098,
+        0.19,
+        0.118
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        404,
+        202,
+        88
+      ],
+      "default": true
+    },
+    "SM_GolQ_Moulding_Door_L": {
+      "file": "Exports/SM_GolQ_Moulding_Door_L.fbx",
+      "category": "Acabamentos",
+      "parent": "SM_GolQ_Door_L",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.204,
+        0.016,
+        0.055
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Moulding_Door_R": {
+      "file": "Exports/SM_GolQ_Moulding_Door_R.fbx",
+      "category": "Acabamentos",
+      "parent": "SM_GolQ_Door_R",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        1.204,
+        0.016,
+        0.055
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Moulding_Fender_L": {
+      "file": "Exports/SM_GolQ_Moulding_Fender_L.fbx",
+      "category": "Acabamentos",
+      "parent": "SM_GolQ_Fender_L",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.069,
+        0.016,
+        0.055
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Moulding_Fender_R": {
+      "file": "Exports/SM_GolQ_Moulding_Fender_R.fbx",
+      "category": "Acabamentos",
+      "parent": "SM_GolQ_Fender_R",
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.069,
+        0.016,
+        0.055
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Part_AirIntake_Cowl": {
+      "file": "Parts/SM_GolQ_Part_AirIntake_Cowl.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "AirIntake",
+      "location": [
+        1.0,
+        0.0,
+        0.8988
+      ],
+      "size_m": [
+        0.14,
+        0.42,
+        0.0403
+      ],
+      "materials": [
+        "M_SB_CarbonFiber",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        168,
+        84,
+        36
+      ],
+      "default": false
+    },
+    "SM_GolQ_Part_BumperFront_Sport": {
+      "file": "Parts/SM_GolQ_Part_BumperFront_Sport.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "Bumper_F",
+      "location": [
+        1.83,
+        0.0,
+        0.43
+      ],
+      "size_m": [
+        0.3816,
+        1.584,
+        0.2875
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_CarbonFiber",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        584,
+        292,
+        128
+      ],
+      "default": false
+    },
+    "SM_GolQ_Part_Exhaust_Sport": {
+      "file": "Parts/SM_GolQ_Part_Exhaust_Sport.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "Exhaust",
+      "location": [
+        -1.8,
+        -0.45,
+        0.3
+      ],
+      "size_m": [
+        0.26,
+        0.084,
+        0.084
+      ],
+      "materials": [
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        224,
+        112,
+        48
+      ],
+      "default": false
+    },
+    "SM_GolQ_Part_Hood_Scoop": {
+      "file": "Parts/SM_GolQ_Part_Hood_Scoop.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "Hood",
+      "location": [
+        0.8,
+        0.0,
+        0.92
+      ],
+      "size_m": [
+        1.0297,
+        1.4619,
+        0.1577
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        764,
+        382,
+        168
+      ],
+      "default": false
+    },
+    "SM_GolQ_Part_SideSkirts_Sport": {
+      "file": "Parts/SM_GolQ_Part_SideSkirts_Sport.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "SideSkirts",
+      "location": [
+        0.0,
+        0.0,
+        0.23
+      ],
+      "size_m": [
+        1.66,
+        1.627,
+        0.095
+      ],
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        216,
+        108,
+        46
+      ],
+      "default": false
+    },
+    "SM_GolQ_Part_Spoiler_Sport": {
+      "file": "Parts/SM_GolQ_Part_Spoiler_Sport.fbx",
+      "category": "Personalizados",
+      "parent": null,
+      "socket": "Spoiler",
+      "location": [
+        -1.72,
+        0.0,
+        0.985
+      ],
+      "size_m": [
+        0.1995,
+        1.3,
+        0.1104
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        324,
+        162,
+        70
+      ],
+      "default": false
+    },
+    "SM_GolQ_RearPlate": {
+      "file": "Exports/SM_GolQ_RearPlate.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.017,
+        0.5,
+        0.17
+      ],
+      "materials": [
+        "M_SB_Plastic",
+        "M_SB_Aluminium"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        216,
+        108,
+        46
+      ],
+      "default": true
+    },
+    "SM_GolQ_ReverseLight_L": {
+      "file": "Exports/SM_GolQ_ReverseLight_L.fbx",
+      "category": "Luzes auxiliares",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        0.425,
+        0.708
+      ],
+      "size_m": [
+        0.028,
+        0.075,
+        0.126
+      ],
+      "materials": [
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_ReverseLight_R": {
+      "file": "Exports/SM_GolQ_ReverseLight_R.fbx",
+      "category": "Luzes auxiliares",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        -0.425,
+        0.708
+      ],
+      "size_m": [
+        0.028,
+        0.075,
+        0.126
+      ],
+      "materials": [
+        "M_SB_LensClear"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Rim_Classic13": {
+      "file": "Exports/SM_GolQ_Rim_Classic13.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_Steel",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2208,
+        1104,
+        484
+      ],
+      "default": true
+    },
+    "SM_GolQ_Rim_Competition13": {
+      "file": "Parts/SM_GolQ_Rim_Competition13.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_CarbonFiber",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2416,
+        1208,
+        530
+      ],
+      "default": false
+    },
+    "SM_GolQ_Rim_Concave13": {
+      "file": "Parts/SM_GolQ_Rim_Concave13.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2104,
+        1052,
+        462
+      ],
+      "default": false
+    },
+    "SM_GolQ_Rim_Multispoke13": {
+      "file": "Parts/SM_GolQ_Rim_Multispoke13.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2624,
+        1312,
+        576
+      ],
+      "default": false
+    },
+    "SM_GolQ_Rim_Retro13": {
+      "file": "Parts/SM_GolQ_Rim_Retro13.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2000,
+        1000,
+        440
+      ],
+      "default": false
+    },
+    "SM_GolQ_Rim_Sport513": {
+      "file": "Parts/SM_GolQ_Rim_Sport513.fbx",
+      "category": "Aros",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.3502,
+        0.154,
+        0.3502
+      ],
+      "materials": [
+        "M_SB_Aluminium",
+        "M_SB_Plastic",
+        "M_SB_Chrome"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2052,
+        1026,
+        450
+      ],
+      "default": false
+    },
+    "SM_GolQ_Seat_FL": {
+      "file": "Exports/SM_GolQ_Seat_FL.fbx",
+      "category": "Bancos",
+      "parent": null,
+      "socket": "Seat_FL",
+      "location": [
+        0.0,
+        0.34,
+        0.26
+      ],
+      "size_m": [
+        0.5975,
+        0.5,
+        0.865
+      ],
+      "materials": [
+        "M_SB_Fabric",
+        "M_SB_Leather",
+        "M_SB_Chrome",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        672,
+        336,
+        146
+      ],
+      "default": true
+    },
+    "SM_GolQ_Seat_FR": {
+      "file": "Exports/SM_GolQ_Seat_FR.fbx",
+      "category": "Bancos",
+      "parent": null,
+      "socket": "Seat_FR",
+      "location": [
+        0.0,
+        -0.34,
+        0.26
+      ],
+      "size_m": [
+        0.5975,
+        0.5,
+        0.865
+      ],
+      "materials": [
+        "M_SB_Fabric",
+        "M_SB_Leather",
+        "M_SB_Chrome",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        672,
+        336,
+        146
+      ],
+      "default": true
+    },
+    "SM_GolQ_Seat_Rear": {
+      "file": "Exports/SM_GolQ_Seat_Rear.fbx",
+      "category": "Bancos",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.5309,
+        1.2,
+        0.5056
+      ],
+      "materials": [
+        "M_SB_Fabric"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        216,
+        108,
+        46
+      ],
+      "default": true
+    },
+    "SM_GolQ_SteeringWheel": {
+      "file": "Exports/SM_GolQ_SteeringWheel.fbx",
+      "category": "Volante",
+      "parent": null,
+      "socket": "SteeringWheel",
+      "location": [
+        0.38,
+        0.34,
+        0.825
+      ],
+      "size_m": [
+        0.2837,
+        0.393,
+        0.3658
+      ],
+      "materials": [
+        "M_SB_Leather",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        1124,
+        562,
+        246
+      ],
+      "default": true
+    },
+    "SM_GolQ_Structure": {
+      "file": "Exports/SM_GolQ_Structure.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        3.672,
+        1.576,
+        1.135
+      ],
+      "materials": [
+        "M_SB_Paint",
+        "M_SB_Plastic"
+      ],
+      "collision_hulls": 2,
+      "triangles_lod0_1_2": [
+        2184,
+        1092,
+        480
+      ],
+      "default": true
+    },
+    "SM_GolQ_TailLight_L": {
+      "file": "Exports/SM_GolQ_TailLight_L.fbx",
+      "category": "Lanternas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        0.595,
+        0.742
+      ],
+      "size_m": [
+        0.028,
+        0.255,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_TailLight_R": {
+      "file": "Exports/SM_GolQ_TailLight_R.fbx",
+      "category": "Lanternas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        -0.595,
+        0.742
+      ],
+      "size_m": [
+        0.028,
+        0.255,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensRed"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Tailgate": {
+      "file": "Exports/SM_GolQ_Tailgate.fbx",
+      "category": "Carroceria",
+      "parent": null,
+      "socket": "Tailgate",
+      "location": [
+        -1.2,
+        0.0,
+        1.31
+      ],
+      "size_m": [
+        0.6414,
+        1.2581,
+        0.3696
+      ],
+      "materials": [
+        "M_SB_Paint"
+      ],
+      "collision_hulls": 1,
+      "triangles_lod0_1_2": [
+        132,
+        66,
+        28
+      ],
+      "default": true
+    },
+    "SM_GolQ_Tire_175_70R13": {
+      "file": "Exports/SM_GolQ_Tire_175_70R13.fbx",
+      "category": "Pneus",
+      "parent": null,
+      "socket": "Wheel_*",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.5752,
+        0.175,
+        0.5752
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        2688,
+        1344,
+        590
+      ],
+      "default": true
+    },
+    "SM_GolQ_TurnSignal_FL": {
+      "file": "Exports/SM_GolQ_TurnSignal_FL.fbx",
+      "category": "Setas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.834,
+        0.671,
+        0.648
+      ],
+      "size_m": [
+        0.04,
+        0.095,
+        0.142
+      ],
+      "materials": [
+        "M_SB_LensAmber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_TurnSignal_FR": {
+      "file": "Exports/SM_GolQ_TurnSignal_FR.fbx",
+      "category": "Setas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        1.834,
+        -0.671,
+        0.648
+      ],
+      "size_m": [
+        0.04,
+        0.095,
+        0.142
+      ],
+      "materials": [
+        "M_SB_LensAmber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_TurnSignal_RL": {
+      "file": "Exports/SM_GolQ_TurnSignal_RL.fbx",
+      "category": "Setas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        0.685,
+        0.668
+      ],
+      "size_m": [
+        0.028,
+        0.066,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensAmber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_TurnSignal_RR": {
+      "file": "Exports/SM_GolQ_TurnSignal_RR.fbx",
+      "category": "Setas",
+      "parent": null,
+      "socket": null,
+      "location": [
+        -1.844,
+        -0.685,
+        0.668
+      ],
+      "size_m": [
+        0.028,
+        0.066,
+        0.066
+      ],
+      "materials": [
+        "M_SB_LensAmber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        108,
+        54,
+        22
+      ],
+      "default": true
+    },
+    "SM_GolQ_Wipers": {
+      "file": "Exports/SM_GolQ_Wipers.fbx",
+      "category": "Acabamentos",
+      "parent": null,
+      "socket": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.0763,
+        0.9384,
+        0.012
+      ],
+      "materials": [
+        "M_SB_Rubber"
+      ],
+      "collision_hulls": 0,
+      "triangles_lod0_1_2": [
+        24,
+        24,
+        24
+      ],
+      "default": true
+    }
+  },
+  "sockets": {
+    "Wheel_FL": {
+      "location": [
+        1.165,
+        0.675,
+        0.2876
+      ],
+      "accepts": "Wheel"
+    },
+    "Wheel_FR": {
+      "location": [
+        1.165,
+        -0.675,
+        0.2876
+      ],
+      "accepts": "Wheel"
+    },
+    "Wheel_RL": {
+      "location": [
+        -1.193,
+        0.685,
+        0.2876
+      ],
+      "accepts": "Wheel"
+    },
+    "Wheel_RR": {
+      "location": [
+        -1.193,
+        -0.685,
+        0.2876
+      ],
+      "accepts": "Wheel"
+    },
+    "Hood": {
+      "location": [
+        0.8,
+        0.0,
+        0.92
+      ],
+      "accepts": "Hood"
+    },
+    "Tailgate": {
+      "location": [
+        -1.2,
+        0.0,
+        1.31
+      ],
+      "accepts": "Tailgate"
+    },
+    "Door_L": {
+      "location": [
+        0.74,
+        0.768,
+        0.6
+      ],
+      "accepts": "Door"
+    },
+    "Door_R": {
+      "location": [
+        0.74,
+        -0.768,
+        0.6
+      ],
+      "accepts": "Door"
+    },
+    "Bumper_F": {
+      "location": [
+        1.83,
+        0.0,
+        0.43
+      ],
+      "accepts": "BumperFront"
+    },
+    "Bumper_R": {
+      "location": [
+        -1.83,
+        0.0,
+        0.43
+      ],
+      "accepts": "BumperRear"
+    },
+    "Grille": {
+      "location": [
+        1.83,
+        0.0,
+        0.65
+      ],
+      "accepts": "Grille"
+    },
+    "Spoiler": {
+      "location": [
+        -1.72,
+        0.0,
+        0.985
+      ],
+      "accepts": "Spoiler"
+    },
+    "SideSkirts": {
+      "location": [
+        0.0,
+        0.0,
+        0.23
+      ],
+      "accepts": "SideSkirts"
+    },
+    "Exhaust": {
+      "location": [
+        -1.8,
+        -0.45,
+        0.3
+      ],
+      "accepts": "Exhaust"
+    },
+    "AirIntake": {
+      "location": [
+        1.0,
+        0.0,
+        0.8988
+      ],
+      "accepts": "AirIntake"
+    },
+    "Seat_FL": {
+      "location": [
+        0.0,
+        0.34,
+        0.26
+      ],
+      "accepts": "Seat"
+    },
+    "Seat_FR": {
+      "location": [
+        0.0,
+        -0.34,
+        0.26
+      ],
+      "accepts": "Seat"
+    },
+    "SteeringWheel": {
+      "location": [
+        0.38,
+        0.34,
+        0.825
+      ],
+      "accepts": "SteeringWheel"
+    },
+    "GearLever": {
+      "location": [
+        0.25,
+        0.0,
+        0.42
+      ],
+      "accepts": "GearLever"
+    }
+  },
+  "wheels": {
+    "FL": [
+      {
+        "asset": "SM_GolQ_Rim_Classic13",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_Tire_175_70R13",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_Hub",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_BrakeDisc",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_Caliper",
+        "yaw_deg": 0
+      }
+    ],
+    "FR": [
+      {
+        "asset": "SM_GolQ_Rim_Classic13",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_Tire_175_70R13",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_Hub",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_BrakeDisc",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_Caliper",
+        "yaw_deg": 180
+      }
+    ],
+    "RL": [
+      {
+        "asset": "SM_GolQ_Rim_Classic13",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_Tire_175_70R13",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_Hub",
+        "yaw_deg": 0
+      },
+      {
+        "asset": "SM_GolQ_BrakeDrum",
+        "yaw_deg": 0
+      }
+    ],
+    "RR": [
+      {
+        "asset": "SM_GolQ_Rim_Classic13",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_Tire_175_70R13",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_Hub",
+        "yaw_deg": 180
+      },
+      {
+        "asset": "SM_GolQ_BrakeDrum",
+        "yaw_deg": 180
+      }
+    ]
+  },
+  "traffic_lod3": {
+    "file": "LODs/SM_GolQ_Traffic_LOD3.fbx",
+    "triangles": 2999
+  }
+}

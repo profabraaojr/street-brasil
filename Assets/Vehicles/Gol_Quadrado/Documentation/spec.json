@@ -1,0 +1,11 @@
+{
+  "vehicle": "Volkswagen Gol (G1, \"Quadrado\"), 2 portas",
+  "units": "metros",
+  "length":      {"value": 3.81,  "confidence": "tabelas de 1994; outra ficha informa 3.80"},
+  "width":       {"value": 1.60,  "confidence": "nao confirmado; uma ficha informa 1.59"},
+  "height":      {"value": 1.35,  "confidence": "tabelas de 1994; outra ficha informa 1.37"},
+  "wheelbase":   {"value": 2.358, "confidence": "tabelas de 1994; outra ficha informa 2.345"},
+  "track_front": {"value": 1.35,  "confidence": "uma unica fonte"},
+  "track_rear":  {"value": 1.37,  "confidence": "nao confirmado"},
+  "tire":        {"width_mm": 175, "aspect": 70, "rim_in": 13, "confidence": "nao confirmado"}
+}
