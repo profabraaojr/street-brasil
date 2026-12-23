@@ -1,3 +1,22 @@
-__pycache__/
+# Unreal: gerados (nunca versionar)
+Project/Binaries/
+Project/Intermediate/
+Project/Saved/
+Project/DerivedDataCache/
+Project/Build/*/FileOpenOrder/
+Project/Plugins/*/Binaries/
+Project/Plugins/*/Intermediate/
+Project/*.sln
+Project/*.slnx
+.vs/
+*.VC.db
+*.suo
+*.pdb
+# Blender e Python
 *.blend1
+*.blend2
+__pycache__/
 .venv*/
+# Sistema
+Thumbs.db
+.DS_Store
